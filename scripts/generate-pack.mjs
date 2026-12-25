@@ -3,8 +3,11 @@
 //   ANTHROPIC_API_KEY=... node scripts/generate-pack.mjs            ask the API for a pack
 //   node scripts/generate-pack.mjs --from reply.json                build a pack from a saved reply
 //
+//   node scripts/generate-pack.mjs --from reply.json --check-from verdict.json   also apply a saved fact check
+//
 // Run by .github/workflows/new-questions.yml. Every question is checked for shape and
-// against the questions the game already has before anything is written.
+// against the questions the game already has, then sent back to the model for an
+// independent fact check. Only questions that pass are written.
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -50,13 +53,21 @@ const prompt = [
   `- cat is one of: ${categories.map((c) => `${c.id} (${c.name})`).join(", ")}. Spread the questions evenly across them.`,
   "- d is the level: 1 easy (a child could get it), 2 medium, 3 hard. Mix the levels within every category.",
   "- a has exactly four different answers and the FIRST one is the correct one. Keep the wrong answers believable and about the same length as the right one.",
-  "- Every fact must be accurate and checkable. If you are not certain an answer is true, leave that question out.",
   "- Keep it family friendly. Do not quote song lyrics.",
+  "",
+  "Accuracy check. Do this for every question before you reply:",
+  "1. Verify the correct answer against facts you are certain of.",
+  "2. Confirm that none of the three wrong answers could also be argued to be correct, and that the question has only one right answer.",
+  "3. Verify every name, date and number in the fact sentence the same way.",
+  "4. Avoid anything disputed, legendary or that changes from year to year.",
+  "5. Delete any question that fails a check. Do not keep a question you are unsure about.",
+  "Only after every question has passed, return the JSON array.",
+  "",
   "- Do not repeat or closely rephrase any of these existing questions:",
   ...existing.map((q) => `  - ${q.q}`),
 ].join("\n");
 
-async function askApi() {
+async function askApi(prompt) {
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: {
@@ -76,7 +87,7 @@ let reply;
 if (fromFlag > 0) {
   reply = fs.readFileSync(process.argv[fromFlag + 1], "utf8");
 } else if (process.env.ANTHROPIC_API_KEY) {
-  reply = await askApi();
+  reply = await askApi(prompt);
 } else {
   console.log("ANTHROPIC_API_KEY is not set, so no questions were generated. Add it as a repository secret to turn this on.");
   process.exit(0);
@@ -93,12 +104,45 @@ for (const raw of JSON.parse(reply.slice(start, end + 1))) {
   have.add(key(q));
   questions.push(q);
 }
+
+// Second pass: an independent fact check. Only questions the checker passes are kept.
+const checkPrompt = (list) => [
+  "You are a strict fact-checker for a family trivia game. Below is a JSON array of questions.",
+  "In each one, the FIRST entry of \"a\" is claimed to be the correct answer and the other three are claimed to be wrong.",
+  "",
+  "A question passes only if ALL of these are true:",
+  "- The first answer is definitely correct.",
+  "- None of the other three answers could reasonably be argued to be correct too.",
+  "- Every name, date and number in \"fact\" is accurate.",
+  "- The question is not about something disputed or legendary presented as plain fact.",
+  "If you have any doubt about a question, it fails.",
+  "",
+  "Return ONLY a JSON array of the zero-based positions of the questions that pass, for example [0, 2, 3]. No commentary.",
+  "",
+  JSON.stringify(list, null, 1),
+].join("\n");
+
+const checkFlag = process.argv.indexOf("--check-from");
+let verdict = null;
+if (checkFlag > 0) verdict = fs.readFileSync(process.argv[checkFlag + 1], "utf8");
+else if (fromFlag < 0) verdict = await askApi(checkPrompt(questions));
+if (verdict !== null) {
+  const s = verdict.indexOf("["), e = verdict.lastIndexOf("]");
+  if (s < 0 || e <= s) throw new Error("The fact check did not return a list, so nothing was written.");
+  const passed = new Set(JSON.parse(verdict.slice(s, e + 1)).map(Number));
+  const before = questions.length;
+  const kept = questions.filter((_, i) => passed.has(i));
+  questions.length = 0;
+  questions.push(...kept);
+  console.log(`Fact check: ${kept.length} of ${before} questions passed.`);
+}
+
 if (questions.length < 5) throw new Error(`Only ${questions.length} usable questions came back, so nothing was written.`);
 
 const stamp = new Date().toISOString().slice(0, 10);
 let file = `ai-${stamp}.json`;
 for (let n = 2; index.includes(file); n++) file = `ai-${stamp}-${n}.json`;
 fs.mkdirSync(packsDir, { recursive: true });
-fs.writeFileSync(path.join(packsDir, file), JSON.stringify({ name: `AI pack ${stamp}`, model: MODEL, questions }, null, 2) + "\n");
+fs.writeFileSync(path.join(packsDir, file), JSON.stringify({ name: `AI pack ${stamp}`, model: MODEL, factChecked: verdict !== null, questions }, null, 2) + "\n");
 fs.writeFileSync(indexFile, JSON.stringify([...index, file], null, 2) + "\n");
 console.log(`Wrote ${questions.length} questions to packs/${file}`);

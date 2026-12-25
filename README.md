@@ -34,7 +34,7 @@ There are two ways, and neither needs a database.
 1. **In the game, on one device.** Choose "Add new questions" on the start screen. Copy the ready-made prompt into any AI assistant, paste its reply back, and the questions are checked and saved in that browser.
 2. **For everyone, automatically.** The workflow in `.github/workflows/new-questions.yml` asks Claude for a new pack and commits it to `packs/`. To turn it on, add a repository secret named `ANTHROPIC_API_KEY` (Settings, Secrets and variables, Actions). It then runs on the 1st and 15th of November and December, and can be run by hand from the Actions tab. To choose a model, set a repository variable named `ANTHROPIC_MODEL`.
 
-AI can get facts wrong. Read through a new pack before game night, and delete anything doubtful from the pack file.
+Both routes build an accuracy check into the request: the assistant is told to verify each answer, make sure no wrong answer could also be right, and drop anything it is unsure of. The workflow goes further and sends the finished pack back for a separate fact check, keeping only the questions that pass. AI can still get facts wrong, so read through a new pack before game night and delete anything doubtful.
 
 ## Running it locally
 

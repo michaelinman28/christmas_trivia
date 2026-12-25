@@ -913,8 +913,16 @@
       "- cat is one of: " + CATS.map(c => c.id + " (" + c.name + ")").join(", ") + ". Use all of them, four questions each.",
       "- d is the level: 1 easy (a child could get it), 2 medium, 3 hard. Mix the levels within every category.",
       "- a has exactly four different answers and the FIRST one is the correct one. Keep the wrong answers believable and about the same length as the right one.",
-      "- Every fact must be accurate and checkable. If you are not certain an answer is true, leave that question out.",
       "- Keep it family friendly. Do not quote song lyrics.",
+      "",
+      "Accuracy check. Do this for every question before you reply:",
+      "1. Verify the correct answer against a reliable source. Search the web if you can; otherwise rely only on facts you are certain of.",
+      "2. Confirm that none of the three wrong answers could also be argued to be correct, and that the question has only one right answer.",
+      "3. Verify every name, date and number in the fact sentence the same way.",
+      "4. Avoid anything disputed, legendary or that changes from year to year, unless the question says \"according to tradition\" or similar.",
+      "5. Delete any question that fails a check, and write a replacement that passes. Do not keep a question you are unsure about.",
+      "Only after every question has passed, return the JSON array.",
+      "",
       "- Do not repeat these questions I already have:",
       BANK.map(q => "  - " + q.q).join("\n")
     ].join("\n");
