@@ -1,0 +1,19 @@
+name: Publish to GitHub Pages
+
+# GitHub Pages serves this site from the gh-pages branch. This keeps that branch
+# identical to main, so every change pushed to main goes live.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git push --force origin HEAD:gh-pages

@@ -39,6 +39,8 @@ jobs:
             git add packs
             git commit -m "Add a new pack of trivia questions"
             git push
+            # Pushes made by a workflow do not start other workflows, so publish here too.
+            git push --force origin HEAD:gh-pages
           else
             echo "No new pack to commit."
           fi
