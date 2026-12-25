@@ -1,0 +1,116 @@
+// Christmas Trivia question bank.
+// Each entry: cat (category id), d (1 easy, 2 medium, 3 hard), q (question),
+// a (four answers — the FIRST one is correct; they are shuffled at play time),
+// fact (shown after answering).
+// To add a question, copy a line and edit it. Keep the correct answer first.
+
+window.CATEGORIES = [
+  { id: "movies", name: "Movies & TV", short: "Movies" },
+  { id: "music", name: "Music", short: "Music" },
+  { id: "history", name: "Traditions & History", short: "Traditions" },
+  { id: "food", name: "Food & Drink", short: "Food" },
+  { id: "world", name: "Around the World", short: "World" }
+];
+
+window.QUESTIONS = [
+  // ---------- Movies & TV ----------
+  { cat: "movies", d: 1, q: "In Home Alone, where is the McCallister family flying when Kevin gets left behind?", a: ["Paris", "London", "Orlando", "Rome"], fact: "They make it all the way to France before Kevin's mom realizes he is missing." },
+  { cat: "movies", d: 1, q: "What is the name of the Grinch's loyal dog?", a: ["Max", "Rex", "Buddy", "Cindy"], fact: "Max also gets drafted as a one-antler stand-in reindeer." },
+  { cat: "movies", d: 1, q: "Which town does the Grinch try to rob of Christmas?", a: ["Whoville", "Bedford Falls", "Halloween Town", "Christmastown"], fact: "The Grinch lives just north of it, on Mount Crumpit." },
+  { cat: "movies", d: 1, q: "In Elf, which of these is NOT one of the four main elf food groups?", a: ["Marshmallows", "Candy canes", "Candy corn", "Syrup"], fact: "Buddy's four groups are candy, candy canes, candy corn and syrup." },
+  { cat: "movies", d: 2, q: "What gift does Ralphie want more than anything in A Christmas Story?", a: ["A Red Ryder BB gun", "A model train set", "A football", "A pair of ice skates"], fact: "Nearly every adult in the film warns him he will shoot his eye out." },
+  { cat: "movies", d: 2, q: "In It's a Wonderful Life, what is the name of George Bailey's guardian angel?", a: ["Clarence", "Gabriel", "Joseph", "Harry"], fact: "Clarence Odbody is an angel second class, still trying to earn his wings." },
+  { cat: "movies", d: 2, q: "In Miracle on 34th Street, which department store hires Kris Kringle as its Santa?", a: ["Macy's", "Gimbels", "Sears", "Bloomingdale's"], fact: "Gimbels is the rival store in the film." },
+  { cat: "movies", d: 2, q: "Who recites the nativity story on stage in A Charlie Brown Christmas?", a: ["Linus", "Charlie Brown", "Schroeder", "Lucy"], fact: "The special first aired in 1965 and has been broadcast every year since." },
+  { cat: "movies", d: 2, q: "In the 1964 Rudolph the Red-Nosed Reindeer special, what does Hermey the elf want to be?", a: ["A dentist", "A baker", "A doctor", "A pilot"], fact: "He finally gets to practice on the Abominable Snow Monster." },
+  { cat: "movies", d: 2, q: "Which city is Kevin stranded in during Home Alone 2?", a: ["New York", "Chicago", "Miami", "Boston"], fact: "He boards the wrong plane after following a man in a coat like his dad's." },
+  { cat: "movies", d: 2, q: "Who plays Scott Calvin in The Santa Clause?", a: ["Tim Allen", "Robin Williams", "Steve Martin", "Chevy Chase"], fact: "The 1994 film led to two sequels and a later TV series." },
+  { cat: "movies", d: 3, q: "In Christmas Vacation, what does Clark Griswold receive instead of his holiday bonus?", a: ["A Jelly of the Month Club membership", "A fruitcake", "A gift card for a turkey", "A company calendar"], fact: "Cousin Eddie calls it the gift that keeps on giving." },
+  { cat: "movies", d: 3, q: "In The Polar Express, what does the boy choose as the first gift of Christmas?", a: ["A bell from Santa's sleigh", "A golden ticket", "A toy train", "A red scarf"], fact: "Only people who truly believe can hear it ring." },
+  { cat: "movies", d: 3, q: "What brings Frosty the Snowman to life?", a: ["An old silk hat", "A magic scarf", "A corncob pipe", "A falling star"], fact: "In the 1969 TV special the hat belongs to a failed magician, Professor Hinkle." },
+  { cat: "movies", d: 3, q: "Die Hard takes place during a Christmas party in which building?", a: ["Nakatomi Plaza", "Wayne Tower", "The Chrysler Building", "Stark Tower"], fact: "The real building is Fox Plaza in Los Angeles." },
+
+  // ---------- Music ----------
+  { cat: "music", d: 1, q: "Who released \"All I Want for Christmas Is You\" in 1994?", a: ["Mariah Carey", "Whitney Houston", "Celine Dion", "Madonna"], fact: "It did not reach number one on the Billboard Hot 100 until 2019, 25 years later." },
+  { cat: "music", d: 1, q: "In \"The Twelve Days of Christmas\", what is given on the fifth day?", a: ["Golden rings", "Calling birds", "French hens", "Turtle doves"], fact: "The song was first published in England in 1780." },
+  { cat: "music", d: 1, q: "According to the song, what is Frosty the Snowman's nose made of?", a: ["A button", "A carrot", "A lump of coal", "A cherry"], fact: "The song came out in 1950, a year after Rudolph's." },
+  { cat: "music", d: 1, q: "Which composer wrote the music for The Nutcracker?", a: ["Tchaikovsky", "Mozart", "Beethoven", "Handel"], fact: "The ballet premiered in St. Petersburg in December 1892." },
+  { cat: "music", d: 2, q: "Which band released \"Last Christmas\" in 1984?", a: ["Wham!", "Duran Duran", "Culture Club", "Queen"], fact: "It finally reached number one in the UK in 2021." },
+  { cat: "music", d: 2, q: "Who had the first hit recording of \"Rudolph the Red-Nosed Reindeer\" in 1949?", a: ["Gene Autry", "Bing Crosby", "Frank Sinatra", "Nat King Cole"], fact: "The singing cowboy's version sold millions in its first season." },
+  { cat: "music", d: 2, q: "Which song is widely recognized as the best-selling single of all time?", a: ["White Christmas", "Silent Night", "Jingle Bells", "The Christmas Song"], fact: "Bing Crosby's recording is estimated to have sold more than 50 million copies." },
+  { cat: "music", d: 2, q: "Who recorded \"Rockin' Around the Christmas Tree\" in 1958?", a: ["Brenda Lee", "Connie Francis", "Patsy Cline", "Doris Day"], fact: "She was 13 years old when she recorded it." },
+  { cat: "music", d: 2, q: "Which former Beatle released \"Wonderful Christmastime\"?", a: ["Paul McCartney", "John Lennon", "George Harrison", "Ringo Starr"], fact: "He played every instrument on the 1979 recording himself." },
+  { cat: "music", d: 2, q: "Who wrote and first recorded \"Feliz Navidad\"?", a: ["José Feliciano", "Julio Iglesias", "Ricky Martin", "Carlos Santana"], fact: "The Puerto Rican singer released it in 1970." },
+  { cat: "music", d: 3, q: "\"Jingle Bells\" was first published in 1857 under what title?", a: ["One Horse Open Sleigh", "Dashing Through the Snow", "The Sleigh Song", "Bells on Bobtail"], fact: "James Lord Pierpont wrote it, and it never mentions Christmas." },
+  { cat: "music", d: 3, q: "In what language was \"Silent Night\" originally written?", a: ["German", "Latin", "English", "French"], fact: "It was first performed in Oberndorf, Austria, on Christmas Eve 1818." },
+  { cat: "music", d: 3, q: "In 1965, which song became the first one played by astronauts in space?", a: ["Jingle Bells", "Silent Night", "White Christmas", "Deck the Halls"], fact: "The Gemini 6 crew smuggled a harmonica and sleigh bells aboard." },
+  { cat: "music", d: 3, q: "In \"The Twelve Days of Christmas\", what is given on the seventh day?", a: ["Swans a-swimming", "Geese a-laying", "Maids a-milking", "Lords a-leaping"], fact: "Add up every gift across all twelve days and you get 364." },
+
+  // ---------- Traditions & History ----------
+  { cat: "history", d: 1, q: "Who wrote A Christmas Carol?", a: ["Charles Dickens", "Mark Twain", "Hans Christian Andersen", "Lewis Carroll"], fact: "It was published in December 1843 and sold out within days." },
+  { cat: "history", d: 1, q: "Which plant do people traditionally kiss under at Christmas?", a: ["Mistletoe", "Holly", "Ivy", "Poinsettia"], fact: "Mistletoe is a parasitic plant that grows on the branches of trees." },
+  { cat: "history", d: 1, q: "Counting Rudolph, how many reindeer pull Santa's sleigh?", a: ["Nine", "Eight", "Ten", "Twelve"], fact: "Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen and Rudolph." },
+  { cat: "history", d: 1, q: "What is the day after Christmas called in the United Kingdom?", a: ["Boxing Day", "St. Nicholas Day", "Twelfth Night", "Candlemas"], fact: "It is also a public holiday in Canada, Australia and New Zealand." },
+  { cat: "history", d: 2, q: "Which country is credited with starting the Christmas tree tradition?", a: ["Germany", "Norway", "England", "Russia"], fact: "Decorated trees were recorded in German-speaking lands in the 1500s." },
+  { cat: "history", d: 2, q: "How many ghosts visit Ebenezer Scrooge in A Christmas Carol?", a: ["Four", "Three", "Two", "Five"], fact: "Jacob Marley comes first, then the spirits of Christmas Past, Present and Yet to Come." },
+  { cat: "history", d: 2, q: "Poinsettias are native to which country?", a: ["Mexico", "Brazil", "India", "Spain"], fact: "They are named for Joel Poinsett, the first U.S. minister to Mexico." },
+  { cat: "history", d: 2, q: "Which organization tracks Santa's flight around the world every Christmas Eve?", a: ["NORAD", "NASA", "The FAA", "The Coast Guard"], fact: "It began in 1955 after a newspaper ad misprinted a phone number for Santa." },
+  { cat: "history", d: 2, q: "Which company's 1930s advertising helped cement the modern image of Santa Claus?", a: ["Coca-Cola", "Macy's", "Sears", "Hershey's"], fact: "Illustrator Haddon Sundblom painted Santa for the company from 1931." },
+  { cat: "history", d: 2, q: "Which royal couple helped make Christmas trees fashionable in Britain?", a: ["Queen Victoria and Prince Albert", "King George III and Queen Charlotte", "King Henry VIII and Anne Boleyn", "Queen Elizabeth I and Robert Dudley"], fact: "An 1848 engraving of the royal family around their tree set off the trend." },
+  { cat: "history", d: 3, q: "Rudolph was created in 1939 as a giveaway for which retailer?", a: ["Montgomery Ward", "Sears", "Woolworth's", "Macy's"], fact: "Copywriter Robert L. May wrote the story for a free holiday booklet." },
+  { cat: "history", d: 3, q: "In what year did Christmas become a federal holiday in the United States?", a: ["1870", "1776", "1836", "1901"], fact: "President Ulysses S. Grant signed the law." },
+  { cat: "history", d: 3, q: "The real Saint Nicholas was bishop of Myra, in which modern-day country?", a: ["Turkey", "Greece", "Italy", "Finland"], fact: "He lived in the 4th century and was known for secret gift-giving." },
+  { cat: "history", d: 3, q: "What does the \"X\" in Xmas stand for?", a: ["The Greek letter chi", "The Roman numeral ten", "A cross", "An unknown date"], fact: "Chi is the first letter of the Greek word for Christ." },
+  { cat: "history", d: 3, q: "Which city receives a Christmas tree from Norway every year as thanks for wartime support?", a: ["London", "Washington, D.C.", "Paris", "Edinburgh"], fact: "The tree has stood in Trafalgar Square each year since 1947." },
+  { cat: "history", d: 3, q: "What was tinsel originally made from?", a: ["Silver", "Tin", "Aluminum", "Lead"], fact: "It was invented in Nuremberg, Germany, around 1610." },
+
+  // ---------- Food & Drink ----------
+  { cat: "food", d: 1, q: "What flavor are traditional candy canes?", a: ["Peppermint", "Cinnamon", "Cherry", "Wintergreen"], fact: "The red stripes were added around the start of the 1900s." },
+  { cat: "food", d: 1, q: "In the United States, what is traditionally left out for Santa on Christmas Eve?", a: ["Milk and cookies", "Tea and toast", "Cider and donuts", "Coffee and cake"], fact: "In Britain and Ireland he is more likely to get a mince pie." },
+  { cat: "food", d: 1, q: "What are gingerbread houses usually held together with?", a: ["Icing", "Caramel", "Honey", "Chocolate"], fact: "Royal icing dries hard, which is why it works as edible glue." },
+  { cat: "food", d: 2, q: "In Japan, a Christmas meal from which restaurant chain is a popular tradition?", a: ["KFC", "McDonald's", "Pizza Hut", "Burger King"], fact: "It grew out of a 1974 marketing campaign, and people order weeks ahead." },
+  { cat: "food", d: 2, q: "Which Italian sweet bread is studded with candied fruit and raisins?", a: ["Panettone", "Focaccia", "Ciabatta", "Biscotti"], fact: "It comes from Milan and is baked in a tall dome shape." },
+  { cat: "food", d: 2, q: "What do Christmas crackers do when you pull them at a British dinner table?", a: ["Snap open with a bang", "Play a short tune", "Light up", "Release confetti snow"], fact: "Inside you find a paper crown, a small toy and a joke." },
+  { cat: "food", d: 2, q: "Glühwein, sold at German Christmas markets, is what kind of drink?", a: ["Mulled wine", "Hot chocolate", "Spiced beer", "Apple cider"], fact: "The name roughly means glow wine." },
+  { cat: "food", d: 2, q: "Which British dessert is traditionally doused in brandy and set alight?", a: ["Christmas pudding", "Trifle", "Fruitcake", "Mince pie"], fact: "It is often made weeks ahead, on Stir-up Sunday." },
+  { cat: "food", d: 3, q: "What is the German fruit bread dusted with powdered sugar called?", a: ["Stollen", "Strudel", "Pretzel", "Lebkuchen"], fact: "Dresden has held a festival for it since the 1990s, complete with a giant loaf." },
+  { cat: "food", d: 3, q: "What is the French log-shaped Christmas cake called?", a: ["Bûche de Noël", "Galette des Rois", "Croquembouche", "Tarte Tatin"], fact: "It recalls the old custom of burning a Yule log in the hearth." },
+  { cat: "food", d: 3, q: "The Feast of the Seven Fishes is a Christmas Eve tradition from which community?", a: ["Italian-American", "Greek-American", "Polish-American", "Irish-American"], fact: "It grew out of the southern Italian custom of avoiding meat on the vigil." },
+  { cat: "food", d: 3, q: "What is in the filling of a modern British mince pie?", a: ["Dried fruit and spices", "Minced beef", "Ground lamb", "Minced pork and sage"], fact: "Early recipes did include meat, which is where the name comes from." },
+
+  // ---------- Around the World ----------
+  { cat: "world", d: 1, q: "In which season does Christmas fall in Australia?", a: ["Summer", "Winter", "Autumn", "Spring"], fact: "Beach barbecues are a common way to spend the day there." },
+  { cat: "world", d: 1, q: "In which country is the gift-bringer called Père Noël?", a: ["France", "Italy", "Spain", "Portugal"], fact: "The name means Father Christmas." },
+  { cat: "world", d: 1, q: "\"Feliz Navidad\" means Merry Christmas in which language?", a: ["Spanish", "Italian", "Portuguese", "French"], fact: "In Portuguese it is Feliz Natal." },
+  { cat: "world", d: 2, q: "\"Mele Kalikimaka\" is Merry Christmas in which language?", a: ["Hawaiian", "Tagalog", "Maori", "Samoan"], fact: "It is the English phrase adapted to the sounds of Hawaiian." },
+  { cat: "world", d: 2, q: "Krampus, the horned figure who punishes naughty children, comes from the folklore of which region?", a: ["The Alps", "Scandinavia", "The Scottish Highlands", "The Balkans"], fact: "He traditionally appears on the night of December 5." },
+  { cat: "world", d: 2, q: "On what date do many Orthodox churches celebrate Christmas?", a: ["January 7", "December 31", "January 1", "December 6"], fact: "They follow the older Julian calendar, which runs 13 days behind." },
+  { cat: "world", d: 2, q: "In the Netherlands, Sinterklaas is said to arrive each year by boat from which country?", a: ["Spain", "Turkey", "Norway", "England"], fact: "His arrival in mid-November is broadcast on national television." },
+  { cat: "world", d: 2, q: "Christmas Island, in the Indian Ocean, is a territory of which country?", a: ["Australia", "United Kingdom", "Indonesia", "New Zealand"], fact: "It was named by a ship's captain who sailed past on Christmas Day 1643." },
+  { cat: "world", d: 3, q: "The Swedish town of Gävle builds a giant straw version of which animal every December?", a: ["A goat", "A reindeer", "A horse", "A pig"], fact: "It has been burned down by vandals in many of the years since 1966." },
+  { cat: "world", d: 3, q: "In Iceland, which mischievous figures visit children on the 13 nights before Christmas?", a: ["The Yule Lads", "The Snow Elves", "The Winter Trolls", "The Frost Giants"], fact: "They have names like Spoon-Licker and Door-Slammer." },
+  { cat: "world", d: 3, q: "In which capital city do people traditionally roller-skate to early morning Christmas church services?", a: ["Caracas", "Lisbon", "Manila", "Havana"], fact: "Some streets in the Venezuelan capital are closed to cars for it." },
+  { cat: "world", d: 3, q: "In Ukraine, Christmas trees are sometimes decorated with ornaments shaped like what?", a: ["Spider webs", "Snowflakes", "Horseshoes", "Sunflowers"], fact: "A folk tale tells of a spider that decorated a poor family's tree overnight." },
+  { cat: "world", d: 3, q: "Which Philippine city is known for its Giant Lantern Festival each December?", a: ["San Fernando", "Cebu City", "Davao", "Baguio"], fact: "The lanterns can be around 20 feet across and hold thousands of bulbs." },
+
+  // ---------- More of everything ----------
+  { cat: "movies", d: 1, q: "What color is the Grinch?", a: ["Green", "Red", "Blue", "Purple"], fact: "In the original 1957 book he was drawn in black and white; the green came with the 1966 cartoon." },
+  { cat: "movies", d: 1, q: "In The Polar Express, where is the train headed?", a: ["The North Pole", "The South Pole", "New York City", "Lapland"], fact: "The film is based on Chris Van Allsburg's 1985 picture book." },
+  { cat: "movies", d: 2, q: "In Home Alone, what do the two burglars call themselves?", a: ["The Wet Bandits", "The Night Crawlers", "The Snow Thieves", "The Sticky Fingers"], fact: "Marv leaves the water running in every house they rob as a calling card." },
+  { cat: "movies", d: 3, q: "In Elf, what is the name of Buddy's father?", a: ["Walter Hobbs", "Frank Cross", "Howard Langston", "Neal Page"], fact: "He works at a children's book publisher in the Empire State Building." },
+  { cat: "movies", d: 3, q: "In A Christmas Story, what \"major award\" does Ralphie's father win?", a: ["A leg lamp", "A bowling ball", "A radio", "A turkey"], fact: "It arrives in a crate stamped FRAGILE, which he reads as Italian." },
+  { cat: "music", d: 1, q: "In \"The Twelve Days of Christmas\", what is the gift on the very first day?", a: ["A partridge in a pear tree", "A goose in a nest", "A robin on a branch", "A dove in an olive tree"], fact: "By the end of the song the singer has received twelve partridges." },
+  { cat: "music", d: 1, q: "Which famous reindeer has a shiny red nose?", a: ["Rudolph", "Blitzen", "Comet", "Prancer"], fact: "His story began as a 1939 booklet, ten years before the song." },
+  { cat: "music", d: 3, q: "Who wrote the song \"White Christmas\"?", a: ["Irving Berlin", "Cole Porter", "George Gershwin", "Johnny Marks"], fact: "It was introduced in the 1942 film Holiday Inn and won the Academy Award for Best Original Song." },
+  { cat: "music", d: 3, q: "The carol \"What Child Is This?\" is sung to which traditional English tune?", a: ["Greensleeves", "Scarborough Fair", "Danny Boy", "Auld Lang Syne"], fact: "William Chatterton Dix wrote the words in 1865." },
+  { cat: "history", d: 1, q: "What are naughty children said to find in their stockings?", a: ["A lump of coal", "A pine cone", "An old sock", "A snowball"], fact: "Coal was a handy thing to grab from the fireplace next to the stockings." },
+  { cat: "history", d: 1, q: "What is the season of the four weeks leading up to Christmas called?", a: ["Advent", "Lent", "Epiphany", "Pentecost"], fact: "The word comes from the Latin for arrival." },
+  { cat: "food", d: 1, q: "Which spice gives gingerbread its name and its bite?", a: ["Ginger", "Nutmeg", "Clove", "Cardamom"], fact: "Gingerbread figures are said to have been served at the court of Queen Elizabeth I." },
+  { cat: "food", d: 1, q: "Besides milk, cream and sugar, what gives eggnog its name?", a: ["Eggs", "Nutmeg", "Almonds", "Egg-shaped cups"], fact: "The nog part may come from an old word for strong ale." },
+  { cat: "food", d: 1, q: "Which bird is the usual centerpiece of Christmas dinner in the US and UK today?", a: ["Turkey", "Duck", "Pheasant", "Quail"], fact: "Goose was the more common choice in Victorian Britain." },
+  { cat: "food", d: 3, q: "In Poland, how many dishes are traditionally served at the Christmas Eve supper?", a: ["Twelve", "Seven", "Nine", "Three"], fact: "The meal, called Wigilia, begins when the first star appears in the sky." },
+  { cat: "food", d: 3, q: "Lebkuchen, a treat from Nuremberg, is most similar to which baked good?", a: ["Gingerbread", "Shortbread", "Fruitcake", "Marzipan"], fact: "It is often baked on a thin wafer base and glazed or dipped in chocolate." },
+  { cat: "world", d: 1, q: "What do people in Britain usually call Santa Claus?", a: ["Father Christmas", "Grandfather Frost", "Saint Nick", "Papa Noel"], fact: "The two figures were once separate and merged during the 1800s." },
+  { cat: "world", d: 1, q: "\"Frohe Weihnachten\" means Merry Christmas in which language?", a: ["German", "Dutch", "Swedish", "Polish"], fact: "Weihnachten roughly means holy nights." },
+  { cat: "world", d: 1, q: "Santa Claus Village, on the Arctic Circle in Rovaniemi, is in which country?", a: ["Finland", "Norway", "Iceland", "Canada"], fact: "Its post office receives letters to Santa from all over the world." }
+];

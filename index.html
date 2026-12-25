@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Christmas Trivia Show</title>
+  <meta name="description" content="A Christmas trivia game show for the whole family. Pick a category, pick a level, and play for points.">
+  <meta name="theme-color" content="#0b1f1a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1f1a'/%3E%3Cpath d='M16 4l2.6 8.4H27l-6.8 5 2.6 8.4L16 20.6 9.2 25.8l2.6-8.4-6.8-5h8.4z' fill='%23e9b949'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-screen="home">
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <button type="button" id="home-btn" class="brand" aria-label="Back to the start">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z" fill="currentColor"/></svg>
+      <span>The Christmas Trivia Show</span>
+    </button>
+    <button type="button" id="sound-btn" class="icon-btn" aria-pressed="true">Sound on</button>
+  </header>
+
+  <main class="shell">
+
+    <!-- ============ HOME ============ -->
+    <section id="screen-home" class="screen is-active" aria-labelledby="title">
+      <div class="masthead">
+        <div class="lights" aria-hidden="true"></div>
+        <p class="eyebrow">Live from the living room</p>
+        <h1 id="title">The Christmas <em>Trivia</em> Show</h1>
+        <p class="lede">Pick a category. Pick a level. Play for points. The winner gets bragging rights until next December.</p>
+        <div class="lights" aria-hidden="true"></div>
+      </div>
+
+      <div class="modes">
+        <button type="button" class="mode-card" data-go="setup-show">
+          <span class="mode-kicker">For the whole room</span>
+          <span class="mode-title">Game Show</span>
+          <span class="mode-text">Teams take turns choosing from a big board of categories and levels. Harder questions are worth more, one tile hides a double, and a final round can flip the scores.</span>
+          <span class="mode-cta">Set up the show</span>
+        </button>
+        <button type="button" class="mode-card mode-card-alt" data-go="setup-quiz">
+          <span class="mode-kicker">For one player</span>
+          <span class="mode-title">Quick Quiz</span>
+          <span class="mode-text">Choose your categories and level, then race the clock through a run of questions. Fast answers earn bonus points.</span>
+          <span class="mode-cta">Set up a quiz</span>
+        </button>
+      </div>
+
+      <div id="resume" class="resume" hidden>
+        <p id="resume-text"></p>
+        <div>
+          <button type="button" id="resume-btn" class="btn btn-gold">Pick up where you left off</button>
+          <button type="button" id="discard-btn" class="link-btn">Discard it</button>
+        </div>
+      </div>
+      <p id="bank-note" class="footnote"></p>
+      <p class="footnote footnote-link"><button type="button" class="link-btn" data-go="packs">Add new questions</button></p>
+    </section>
+
+    <!-- ============ SHOW SETUP ============ -->
+    <section id="screen-setup-show" class="screen" aria-labelledby="ss-title">
+      <div class="masthead masthead-small">
+        <p class="eyebrow">Game Show</p>
+        <h1 id="ss-title">Set the stage</h1>
+      </div>
+      <form id="show-form" class="card setup" novalidate>
+        <fieldset>
+          <legend>Teams</legend>
+          <p class="hint">One to six teams. A team can be one person.</p>
+          <div id="team-list" class="team-list"></div>
+          <div class="team-actions">
+            <button type="button" id="add-team" class="link-btn">+ Add a team</button>
+            <button type="button" id="remove-team" class="link-btn">Remove last</button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Categories on the board</legend>
+          <div class="chips" data-chips="categories"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Levels on the board</legend>
+          <div class="chips" data-chips="levels"></div>
+        </fieldset>
+
+        <div class="row">
+          <fieldset>
+            <legend>Questions per level</legend>
+            <div class="segmented">
+              <label><input type="radio" name="perLevel" value="1"><span>1</span></label>
+              <label><input type="radio" name="perLevel" value="2" checked><span>2</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Answer timer</legend>
+            <div class="segmented">
+              <label><input type="radio" name="timer" value="0"><span>Off</span></label>
+              <label><input type="radio" name="timer" value="20"><span>20s</span></label>
+              <label><input type="radio" name="timer" value="30" checked><span>30s</span></label>
+              <label><input type="radio" name="timer" value="45"><span>45s</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <label class="toggle">
+          <input type="checkbox" name="final" checked>
+          <span class="toggle-track" aria-hidden="true"></span>
+          <span>End with a final round, worth 500 points to every team that gets it right</span>
+        </label>
+
+        <p class="note" role="alert" data-note></p>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Start the show</button>
+          <span class="summary" data-summary></span>
+        </div>
+
+        <details class="howto">
+          <summary>How the show works</summary>
+          <ol>
+            <li>Put this screen where everyone can see it. One person hosts and does the clicking.</li>
+            <li>The team whose turn it is picks a category and a level from the board.</li>
+            <li>The team says its answer out loud and the host clicks it. Right answers score the points on the tile.</li>
+            <li>One tile hides Santa's Double, worth twice the points.</li>
+            <li>If the host clicks the wrong thing, the result can be flipped before moving on.</li>
+            <li>The game is saved as you go, so a closed tab or a refresh will not lose it.</li>
+          </ol>
+        </details>
+      </form>
+    </section>
+
+    <!-- ============ QUIZ SETUP ============ -->
+    <section id="screen-setup-quiz" class="screen" aria-labelledby="sq-title">
+      <div class="masthead masthead-small">
+        <p class="eyebrow">Quick Quiz</p>
+        <h1 id="sq-title">Choose your questions</h1>
+      </div>
+      <form id="quiz-form" class="card setup" novalidate>
+        <fieldset>
+          <legend>Categories</legend>
+          <div class="chips" data-chips="categories"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Levels</legend>
+          <div class="chips" data-chips="levels"></div>
+        </fieldset>
+        <div class="row">
+          <fieldset>
+            <legend>How many questions</legend>
+            <div class="segmented">
+              <label><input type="radio" name="count" value="5"><span>5</span></label>
+              <label><input type="radio" name="count" value="10" checked><span>10</span></label>
+              <label><input type="radio" name="count" value="15"><span>15</span></label>
+              <label><input type="radio" name="count" value="20"><span>20</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Answer timer</legend>
+            <div class="segmented">
+              <label><input type="radio" name="timer" value="0"><span>Off</span></label>
+              <label><input type="radio" name="timer" value="15"><span>15s</span></label>
+              <label><input type="radio" name="timer" value="20" checked><span>20s</span></label>
+              <label><input type="radio" name="timer" value="30"><span>30s</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <p class="note" role="alert" data-note></p>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Start the quiz</button>
+          <span class="summary" data-summary></span>
+        </div>
+        <p id="best" class="hint"></p>
+      </form>
+    </section>
+
+    <!-- ============ ADD QUESTIONS ============ -->
+    <section id="screen-packs" class="screen" aria-labelledby="packs-title">
+      <div class="masthead masthead-small">
+        <p class="eyebrow">Fresh questions</p>
+        <h1 id="packs-title">Add new questions</h1>
+      </div>
+      <div class="card setup">
+        <p id="packs-count" class="packs-count"></p>
+        <fieldset>
+          <legend>1. Ask an AI assistant for a new batch</legend>
+          <p class="hint">Copy this prompt and paste it into Claude, ChatGPT or any other assistant. It already lists the questions you have, so you get new ones.</p>
+          <textarea id="packs-prompt" class="textbox" rows="5" readonly aria-label="Prompt to copy"></textarea>
+          <button type="button" id="packs-copy" class="btn btn-ghost">Copy the prompt</button>
+        </fieldset>
+        <fieldset>
+          <legend>2. Paste the reply here</legend>
+          <p class="hint">Assistants can get facts wrong, so skim the answers before game night. The questions are saved in this browser on this device.</p>
+          <textarea id="packs-input" class="textbox" rows="7" aria-label="Paste the assistant's reply" placeholder='[{"cat": "movies", "d": 1, "q": "...", "a": ["Right", "Wrong", "Wrong", "Wrong"], "fact": "..."}]'></textarea>
+          <p id="packs-result" class="note" role="status"></p>
+          <div class="form-actions">
+            <button type="button" id="packs-add" class="btn btn-primary">Add these questions</button>
+            <button type="button" id="packs-clear" class="link-btn" hidden>Remove the questions added on this device</button>
+          </div>
+        </fieldset>
+        <button type="button" class="link-btn" data-go="home">Back to the start</button>
+      </div>
+    </section>
+
+    <!-- ============ BOARD ============ -->
+    <section id="screen-board" class="screen screen-wide" aria-labelledby="turn-banner">
+      <div id="scoreboard" class="scoreboard" aria-label="Scores"></div>
+      <h2 id="turn-banner" class="turn-banner" tabindex="-1"></h2>
+      <div id="board" class="board" role="grid"></div>
+      <div class="board-foot">
+        <span id="board-left"></span>
+        <button type="button" id="end-btn" class="link-btn">End the game now</button>
+      </div>
+    </section>
+
+    <!-- ============ QUESTION ============ -->
+    <section id="screen-question" class="screen">
+      <div class="hud">
+        <span id="hud-left" class="hud-left"></span>
+        <span id="hud-right" class="hud-right"></span>
+      </div>
+      <article class="card question-card">
+        <div id="timer" class="timer" hidden>
+          <div class="timer-track"><div id="timer-bar"></div></div>
+          <span id="timer-num" class="timer-num"></span>
+        </div>
+        <p id="q-double" class="double" hidden>Santa's Double. This one is worth twice the points.</p>
+        <div class="q-meta">
+          <span id="q-category" class="tag"></span>
+          <span id="q-level" class="tag tag-quiet"></span>
+          <span id="q-points" class="tag tag-gold"></span>
+        </div>
+        <h2 id="q-text" tabindex="-1"></h2>
+        <div id="answers" class="answers"></div>
+        <div id="feedback" class="feedback" hidden>
+          <p id="feedback-title" class="feedback-title"></p>
+          <p id="feedback-fact" class="feedback-fact"></p>
+          <div class="feedback-actions">
+            <button id="next-btn" type="button" class="btn btn-primary">Continue</button>
+            <button id="flip-btn" type="button" class="link-btn" hidden></button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ FINAL ROUND ============ -->
+    <section id="screen-final" class="screen" aria-labelledby="final-title">
+      <div class="masthead masthead-small">
+        <div class="lights" aria-hidden="true"></div>
+        <p class="eyebrow">The final round</p>
+        <h1 id="final-title">One question. 500 points.</h1>
+      </div>
+      <article class="card question-card">
+        <div id="final-intro">
+          <p class="final-rules">Every team plays this one. Read the question, talk it over quietly, and write your answer down. When everyone is ready, the host reveals the answer.</p>
+          <div id="final-standings" class="standings"></div>
+          <button type="button" id="final-show" class="btn btn-primary">Show the question</button>
+        </div>
+        <div id="final-question" hidden>
+          <div class="q-meta">
+            <span id="final-category" class="tag"></span>
+            <span class="tag tag-gold">500 points</span>
+          </div>
+          <h2 id="final-text" tabindex="-1"></h2>
+          <div id="final-answers" class="answers answers-static"></div>
+          <button type="button" id="final-reveal" class="btn btn-primary">Reveal the answer</button>
+          <div id="final-score" class="feedback" hidden>
+            <p id="final-fact" class="feedback-fact"></p>
+            <p class="feedback-title">Which teams got it right?</p>
+            <div id="final-teams" class="chips"></div>
+            <div class="feedback-actions">
+              <button type="button" id="final-done" class="btn btn-primary">See the final scores</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ RESULTS ============ -->
+    <section id="screen-results" class="screen" aria-labelledby="results-title">
+      <div class="masthead masthead-small">
+        <div class="lights" aria-hidden="true"></div>
+        <p class="eyebrow" id="results-eyebrow"></p>
+        <h1 id="results-title" tabindex="-1"></h1>
+        <p class="lede" id="results-lede"></p>
+      </div>
+      <div class="card results">
+        <div id="results-body"></div>
+        <div class="feedback-actions">
+          <button id="again-btn" type="button" class="btn btn-primary">Play again</button>
+          <button id="newgame-btn" type="button" class="btn btn-ghost">Back to the start</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">Merry Christmas from our house to yours.</footer>
+
+  <script src="questions.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

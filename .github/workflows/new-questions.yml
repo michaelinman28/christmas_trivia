@@ -1,0 +1,44 @@
+name: New trivia questions
+
+# Asks Claude for a fresh pack of questions and commits it to packs/, where the game
+# picks it up automatically. Needs a repository secret named ANTHROPIC_API_KEY;
+# without it the run finishes without doing anything.
+
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: How many questions to ask for
+        default: "20"
+  schedule:
+    # 9:00 UTC on the 1st and 15th of November and December
+    - cron: "0 9 1,15 11,12 *"
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generate a question pack
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+          QUESTION_COUNT: ${{ inputs.count || '20' }}
+        run: node scripts/generate-pack.mjs
+      - name: Commit the new pack
+        run: |
+          if [ -n "$(git status --porcelain packs)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add packs
+            git commit -m "Add a new pack of trivia questions"
+            git push
+          else
+            echo "No new pack to commit."
+          fi
